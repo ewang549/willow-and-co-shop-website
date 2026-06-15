@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================= -->
+<!--  SEO + SOCIAL  →  edit the text below for each shop            -->
+<!-- ============================================================= -->
+<title>Willow &amp; Co. · Curated Goods, Gifts &amp; Home · Locally Owned</title>
+<meta name="description" content="Willow &amp; Co. is a locally-owned boutique offering curated home goods, handmade gifts, and seasonal finds. New arrivals weekly. Gift wrapping &amp; easy returns. Come visit us." />
+<meta name="keywords" content="local boutique, gift shop, home goods, handmade gifts, locally owned, curated, small business" />
+<link rel="canonical" href="https://www.example.com/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Willow &amp; Co. · Curated Goods &amp; Gifts" />
+<meta property="og:description" content="Curated with care. Locally loved. Thoughtful gifts for every occasion." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80" />
+
+<!-- Fonts: DM Serif Display (display) + Outfit (body). Swap here to rebrand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- ============================================================= -->
+<!--  LOCAL BUSINESS STRUCTURED DATA (helps Google show you)        -->
+<!-- ============================================================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Willow & Co.",
+  "description": "Locally-owned boutique offering curated home goods, handmade gifts, and seasonal finds.",
+  "priceRange": "$$",
+  "telephone": "+1-555-704-2210",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "58 Birch Street",
+    "addressLocality": "Hartwell",
+    "addressRegion": "VT",
+    "postalCode": "05301",
+    "addressCountry": "US"
+  },
+  "openingHours": ["Tu-Fr 10:00-18:00", "Sa 10:00-17:00", "Su 11:00-16:00"],
+  "url": "https://www.example.com/",
+  "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80",
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "438" }
+}
+</script>
+
+<style>
+/* ===================================================================
+   THEME TOKENS — SHOP.colors overrides these on load, so you can
+   recolor the whole site from one object. These are the fallbacks.
+   =================================================================== */
+:root{
+  --bg:        #f8f3ec;   /* warm ivory */
+  --surface:   #ffffff;
+  --ink:       #2d2823;   /* warm charcoal text */
+  --ink-soft:  #756a60;
+  --primary:   #7a5c54;   /* warm taupe (brand) */
+  --primary-d: #5e453f;
+  --accent:    #c0844f;   /* honey clay (CTAs) */
+  --accent-d:  #a66c39;
+  --sage:      #8a9a7b;   /* soft botanical accent */
+  --gold:      #c2a15a;
+  --line:      #ece2d4;
+  --shadow:    30px 30px 60px rgba(60,45,35,.10);
+  --radius:    24px;
+  --radius-sm: 14px;
+  --maxw:      1180px;
+  --ease:      cubic-bezier(.21,.78,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-weight:400}
+h1,h2,h3,h4{font-family:'DM Serif Display',Georgia,serif;line-height:1.1;font-weight:400;letter-spacing:-.005em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-weight:600;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.55rem}
+.eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent);display:inline-block}
+.lead{color:var(--ink-soft);font-size:1.06rem;max-width:56ch}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:'Outfit';font-weight:600;font-size:.95rem;border:none;cursor:pointer;padding:1rem 1.8rem;border-radius:100px;display:inline-flex;align-items:center;gap:.55rem;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;text-align:center}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px -10px var(--accent)}
+.btn-primary:hover{background:var(--accent-d);transform:translateY(-3px);box-shadow:0 20px 34px -12px var(--accent)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--primary-d)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.4)}
+.btn-outline-light{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.btn-outline-light:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+
+/* ---------- Announcement ---------- */
+.announce{background:var(--primary-d);color:#f6efe5;font-size:.86rem;font-weight:500;text-align:center;padding:.6rem 1rem;position:relative;z-index:60}
+.announce b{color:var(--gold)}
+.announce a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Header / nav ---------- */
+header.nav{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:1.1rem 0}
+header.nav.scrolled{background:rgba(248,243,236,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:.6rem 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:'DM Serif Display';font-size:1.55rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.4rem}
+.brand .dot{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-weight:500;font-size:.93rem;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent);transition:width .3s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;gap:.7rem;align-items:center}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+.drawer{position:fixed;inset:0;background:var(--primary-d);color:#f6efe5;z-index:70;transform:translateY(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:2rem;gap:1.3rem}
+.drawer.open{transform:translateY(0)}
+.drawer a{font-family:'DM Serif Display';font-size:2rem}
+.drawer .close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#f6efe5;font-size:2rem;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{min-height:90vh;display:flex;align-items:flex-end;padding-bottom:5rem;color:#fff;
+  background:linear-gradient(180deg,rgba(40,32,26,.12) 0%,rgba(40,32,26,.32) 45%,rgba(35,28,22,.8) 100%),radial-gradient(120% 80% at 70% 10%,rgba(194,161,90,.22),transparent 60%),#33291f;
+  background-size:cover;background-position:center}
+.hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:2rem;align-items:end;width:100%}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.4rem);text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.hero .tagline{font-family:'DM Serif Display';font-style:italic;font-size:clamp(1.1rem,2.2vw,1.5rem);color:#f3e9d8;margin:.5rem 0 1.4rem;max-width:32ch}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-meta{display:flex;flex-direction:column;gap:.9rem;padding-bottom:.4rem}
+.hero-chip{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.8rem;font-size:.9rem}
+.hero-chip .big{font-family:'DM Serif Display';font-size:1.5rem;line-height:1}
+.hero-chip .stars{color:var(--gold);letter-spacing:1px}
+.scroll-hint{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);color:#fff;opacity:.7;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Trust bar ---------- */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust-inner{display:flex;justify-content:space-between;gap:1rem;padding:1.6rem 0;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.7rem;flex:1;min-width:200px;justify-content:center}
+.trust-item .ic{font-size:1.4rem}
+.trust-item b{font-family:'DM Serif Display';font-size:1.12rem;display:block;line-height:1.15}
+.trust-item small{color:var(--ink-soft);font-size:.82rem}
+
+/* ---------- Section shells ---------- */
+.sec{padding:6rem 0}
+.sec-head{max-width:60ch;margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:.7rem 0 .8rem}
+.center{margin-left:auto;margin-right:auto;text-align:center}
+.center .eyebrow{justify-content:center}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.about-photos{position:relative}
+.ph{border-radius:var(--radius);background-size:cover;background-position:center;box-shadow:var(--shadow)}
+.about-photos .ph-main{height:440px}
+.about-photos .ph-float{position:absolute;width:200px;height:200px;right:-26px;bottom:-34px;border:8px solid var(--bg)}
+.stat-row{display:flex;gap:2.4rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat b{font-family:'DM Serif Display';font-size:2.1rem;display:block;color:var(--primary);line-height:1}
+.stat small{color:var(--ink-soft)}
+.sign{font-family:'DM Serif Display';font-style:italic;font-size:1.4rem;color:var(--primary);margin-top:1.4rem}
+
+/* ---------- Categories ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.4rem;text-align:center;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s;cursor:pointer}
+.cat:hover{transform:translateY(-6px);box-shadow:0 24px 44px -28px rgba(60,45,35,.5);border-color:var(--accent)}
+.cat .ic{font-size:2rem;display:inline-flex;width:64px;height:64px;align-items:center;justify-content:center;background:var(--bg);border-radius:50%;margin-bottom:.9rem}
+.cat h3{font-size:1.25rem}
+.cat small{color:var(--ink-soft);font-size:.86rem}
+
+/* ---------- Product grid + cards ---------- */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.prod{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 38px -28px rgba(60,45,35,.45);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.prod:hover{transform:translateY(-8px);box-shadow:0 34px 56px -30px rgba(60,45,35,.5)}
+.prod-img{height:230px;background-size:cover;background-position:center;position:relative}
+.prod-body{padding:1.2rem 1.3rem 1.5rem}
+.prod-body h3{font-size:1.2rem;line-height:1.2}
+.prod-body .price{font-family:'Outfit';font-weight:700;color:var(--accent);font-size:1.05rem;margin-top:.3rem;display:inline-block}
+.prod-body p{color:var(--ink-soft);font-size:.9rem;margin-top:.45rem}
+.prod .btn-mini{margin-top:.9rem;font-size:.85rem;padding:.6rem 1.1rem;background:var(--bg);color:var(--primary-d);border-radius:100px;display:inline-flex;font-weight:600;transition:.3s}
+.prod:hover .btn-mini{background:var(--primary);color:#fff}
+.badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.badge{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .6rem;border-radius:100px}
+.badge-new{background:#e7eef5;color:#2f5a86}
+.badge-popular{background:#fbe9d8;color:var(--accent-d)}
+.badge-handmade{background:#efe7db;color:#8a6d2f}
+.badge-local{background:#e3f0e3;color:#3f6b46}
+.badge-limited{background:#f3e0e6;color:#9a4a63}
+.badge-gift{background:#ece4f0;color:#6b4a82}
+.badge-float{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(4px)}
+
+/* ---------- Seasonal banner ---------- */
+.seasonal{background:var(--primary-d);color:#f6efe5;border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.seasonal-img{min-height:340px;background-size:cover;background-position:center}
+.seasonal-body{padding:3.2rem}
+.seasonal-body h3{color:#fff;font-size:2.2rem;margin:.6rem 0}
+.seasonal .tag{color:var(--gold)}
+.seasonal-body p{color:#ded3c4}
+
+/* ---------- Owner spotlight ---------- */
+.owner{background:var(--ink);color:#f6efe5}
+.owner-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.owner-img{height:480px;border-radius:var(--radius);background-size:cover;background-position:center}
+.owner h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.owner blockquote{font-family:'DM Serif Display';font-style:italic;font-size:1.5rem;color:#f3e9d8;border-left:3px solid var(--gold);padding-left:1.4rem;margin:1.4rem 0}
+.owner .lead{color:#cdc0b0}
+
+/* ---------- Reviews ---------- */
+.reviews{background:linear-gradient(180deg,#f1e7d8,var(--bg))}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.review{background:var(--surface);border-radius:var(--radius);padding:2rem;box-shadow:0 14px 36px -28px rgba(60,45,35,.5)}
+.review .stars{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+.review p{font-family:'DM Serif Display';font-style:italic;font-size:1.1rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.review .who{display:flex;align-items:center;gap:.8rem}
+.review .av{width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'DM Serif Display'}
+.review .who b{display:block;font-size:.95rem}
+.review .who small{color:var(--ink-soft)}
+.google-pill{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);padding:.7rem 1.2rem;border-radius:100px;box-shadow:var(--shadow);margin-top:2rem}
+.google-pill b{font-family:'DM Serif Display';font-size:1.2rem}
+
+/* ---------- Community ---------- */
+.community{background:var(--sage);color:#fff;position:relative;overflow:hidden}
+.community::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.16),transparent);pointer-events:none}
+.comm-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.comm-points{display:flex;flex-direction:column;gap:1rem;margin-top:1.4rem}
+.comm-points .p{display:flex;gap:.8rem;align-items:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-sm);padding:1rem 1.2rem}
+.comm-points .p .ic{font-size:1.4rem}
+.comm-points .p b{display:block}
+.comm-points .p small{color:rgba(255,255,255,.85)}
+.community h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.comm-img{height:380px;border-radius:var(--radius);background-size:cover;background-position:center;box-shadow:var(--shadow)}
+
+/* ---------- Loyalty / email ---------- */
+.loyalty{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:3.4rem;text-align:center;max-width:760px;margin:0 auto;border:1px solid var(--line)}
+.loyalty h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:.6rem 0}
+.loyalty form{display:flex;gap:.6rem;max-width:440px;margin:1.4rem auto 0}
+.loyalty input{flex:1;padding:.95rem 1.1rem;border:1.5px solid var(--line);border-radius:100px;font-family:'Outfit';font-size:.98rem;background:var(--bg)}
+.loyalty input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(192,132,79,.14)}
+.loyalty .ok{display:none;color:var(--sage);font-weight:600;margin-top:1rem}
+.loyalty .perks{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1.6rem;color:var(--ink-soft);font-size:.9rem}
+
+/* ---------- Gift card CTA ---------- */
+.gift-cta{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;border-radius:var(--radius);padding:3.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;box-shadow:0 30px 60px -30px var(--accent)}
+.gift-cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.gift-cta p{color:#ffe9d6;max-width:48ch;margin-top:.4rem}
+
+/* ---------- Visit / hours ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem}
+.hours-card{background:var(--surface);border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow)}
+.hours-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.hours-row.today{font-weight:700;color:var(--primary)}
+.hours-row .open{color:var(--sage);font-weight:700;font-size:.78rem}
+.info-block{margin-top:1.6rem;display:flex;flex-direction:column;gap:.7rem;font-size:.96rem}
+.info-block a{display:flex;gap:.7rem;align-items:center}
+.info-block .ic{color:var(--accent);font-size:1.1rem;width:1.4rem;text-align:center}
+.map{border-radius:var(--radius);overflow:hidden;min-height:430px;position:relative;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#ece6db,#ddd3c4);
+  background-image:linear-gradient(135deg,rgba(122,92,84,.06),rgba(122,92,84,.02)),repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(122,92,84,.07) 39px),repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(122,92,84,.07) 39px);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.6rem;color:var(--primary);text-align:center;padding:2rem}
+.map .pin{font-size:2.6rem;animation:bob 2.4s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.map small{color:var(--ink-soft);max-width:34ch}
+
+/* ---------- Contact form ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+.contact-aside{background:var(--primary);color:#f3ece2;padding:3rem;background-image:linear-gradient(160deg,rgba(122,92,84,.92),rgba(94,69,63,.96)),url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80');background-size:cover}
+.contact-aside h2{color:#fff;font-size:2.2rem}
+.contact-aside ul{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:.9rem}
+.contact-aside li{display:flex;gap:.7rem;font-size:.96rem;color:#ece4d8;align-items:flex-start}
+.contact-aside li b{color:var(--gold)}
+.form{padding:3rem;display:grid;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field label{font-size:.82rem;font-weight:600}
+.field input,.field select,.field textarea{font-family:'Outfit';font-size:.98rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);transition:border .25s,box-shadow .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(122,92,84,.12)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-note{font-size:.8rem;color:var(--ink-soft);text-align:center}
+.form-ok{background:#e3f0e3;color:#3f6b46;padding:1rem;border-radius:var(--radius-sm);font-weight:600;text-align:center;display:none}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:1.3rem 1.5rem;font-family:'DM Serif Display';font-size:1.15rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq .plus{transition:transform .35s var(--ease);color:var(--accent);font-size:1.5rem;flex-shrink:0}
+.faq.open .plus{transform:rotate(45deg)}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);color:var(--ink-soft)}
+.faq .ans p{padding:0 1.5rem 1.4rem}
+
+/* ---------- Footer ---------- */
+footer{background:var(--primary-d);color:#ded3c4;padding:4.5rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem}
+footer h4{color:#fff;margin-bottom:1rem;font-family:'Outfit';font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem}
+footer .brand{color:#fff;font-size:1.6rem;margin-bottom:.6rem}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;font-size:.93rem}
+footer a:hover{color:var(--gold)}
+.news{display:flex;gap:.5rem;margin-top:.8rem}
+.news input{flex:1;padding:.75rem .9rem;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
+.news input::placeholder{color:#bdb1a0}
+.news button{padding:.75rem 1.2rem;border-radius:100px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.socials{display:flex;gap:.7rem;margin-top:1rem}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:.3s}
+.socials a:hover{background:var(--gold);color:var(--primary-d);border-color:var(--gold)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:3rem;padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#b1a594}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:.6rem;padding:.7rem;background:rgba(248,243,236,.93);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(0,0,0,.3)}
+.sticky-cta .btn{flex:1;justify-content:center;padding:.9rem}
+
+/* ---------- Entrance animations ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.owner-grid,.contact-grid,.loc-grid,.seasonal,.comm-grid{grid-template-columns:1fr}
+  .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+  .review-grid{grid-template-columns:1fr 1fr}
+  .about-photos .ph-float{display:none}
+  .seasonal-img,.comm-img{min-height:240px}
+  .owner-img{height:340px}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .sec{padding:4rem 0}
+  .hero{min-height:86vh;padding-bottom:6.5rem}
+  .cat-grid,.prod-grid,.review-grid,.foot-grid{grid-template-columns:1fr}
+  .form,.contact-aside,.seasonal-body{padding:2rem}
+  .gift-cta,.loyalty{padding:2.2rem}
+  .sticky-cta{display:flex}
+  body{padding-bottom:4.5rem}
+  .field-row{grid-template-columns:1fr}
+  .trust-item{min-width:45%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announce" id="announce"></div>
+
+<!-- ===== HEADER / NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" id="brandNav"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#shop">Shop</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#visit" class="btn btn-ghost">Visit Us</a>
+      <a href="#shop" class="btn btn-primary">Shop Now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="#about">About</a>
+  <a href="#shop">Shop</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#visit">Visit</a>
+  <a href="#contact">Contact</a>
+  <a href="#visit" class="btn btn-light" style="margin-top:1rem;justify-content:center">Visit Us</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <span class="scroll-hint">Scroll</span>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal" id="heroEyebrow"></span>
+        <h1 class="reveal" id="heroTitle" style="transition-delay:.1s"></h1>
+        <p class="tagline reveal" id="heroTagline" style="transition-delay:.2s"></p>
+        <div class="hero-ctas reveal" style="transition-delay:.3s">
+          <a href="#featured" class="btn btn-light">Shop Featured Items</a>
+          <a href="#visit" class="btn btn-outline-light">Visit Us</a>
+        </div>
+      </div>
+      <div class="hero-meta reveal" style="transition-delay:.4s">
+        <div class="hero-chip"><span class="big" id="heroRating"></span><span><span class="stars">★★★★★</span><br><small id="heroReviews"></small></span></div>
+        <div class="hero-chip"><span style="font-size:1.4rem">🛍️</span><span id="heroBlurb1"></span></div>
+        <div class="hero-chip"><span style="font-size:1.4rem">🎁</span><span id="heroBlurb2"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust"><div class="wrap trust-inner" id="trustBar"></div></div>
+
+<!-- ===== ABOUT ===== -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos reveal">
+      <div class="ph ph-main" id="aboutPhoto1"></div>
+      <div class="ph ph-float" id="aboutPhoto2"></div>
+    </div>
+    <div class="reveal" style="transition-delay:.1s">
+      <span class="eyebrow">Our Story</span>
+      <h2 id="aboutTitle"></h2>
+      <p class="lead" id="aboutBody"></p>
+      <div class="stat-row" id="aboutStats"></div>
+      <p class="sign" id="aboutSign"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="sec" id="shop" style="background:linear-gradient(180deg,var(--bg),#f1e7d8)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Browse the Shop</span>
+      <h2>Something lovely for every corner of life</h2>
+      <p class="lead">Curated with care, refreshed often. Explore by what you&rsquo;re looking for.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="sec" id="featured">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Featured This Week</span>
+      <h2>Pieces we can&rsquo;t stop recommending</h2>
+      <p class="lead">Hand-picked favorites, ready to wrap and gift.</p>
+    </div>
+    <div class="prod-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ===== BEST SELLERS ===== -->
+<section class="sec" style="padding-top:0" id="bestsellers">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Customer Favorites</span>
+      <h2>Our best sellers</h2>
+      <p class="lead">The pieces our neighbors keep coming back for.</p>
+    </div>
+    <div class="prod-grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- ===== SEASONAL COLLECTION ===== -->
+<section class="sec" style="padding-top:0" id="seasonal">
+  <div class="wrap">
+    <div class="seasonal reveal">
+      <div class="seasonal-img" id="seasonalImg"></div>
+      <div class="seasonal-body">
+        <span class="eyebrow tag" id="seasonalTag"></span>
+        <h3 id="seasonalTitle"></h3>
+        <p id="seasonalDesc"></p>
+        <a href="#featured" class="btn btn-light" style="margin-top:1.2rem">Shop the Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW ARRIVALS ===== -->
+<section class="sec" style="padding-top:0" id="new">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Just In</span>
+      <h2>New arrivals</h2>
+      <p class="lead">Fresh finds added every week — blink and you&rsquo;ll miss them.</p>
+    </div>
+    <div class="prod-grid" id="newGrid"></div>
+  </div>
+</section>
+
+<!-- ===== OWNER / MAKER SPOTLIGHT ===== -->
+<section class="sec owner" id="owner">
+  <div class="wrap owner-grid">
+    <div class="owner-img reveal" id="ownerImg"></div>
+    <div class="reveal" style="transition-delay:.1s">
+      <span class="eyebrow">Meet the Maker</span>
+      <h2 id="ownerName"></h2>
+      <blockquote id="ownerQuote"></blockquote>
+      <p class="lead" id="ownerBio"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Locally Loved</span>
+      <h2>What our customers say</h2>
+    </div>
+    <div class="review-grid" id="reviewGrid"></div>
+    <div class="center"><span class="google-pill reveal"><span style="font-weight:700">G</span> <b id="googleRating"></b> <span class="stars" style="color:var(--gold)">★★★★★</span> <span id="googleCount" style="color:var(--ink-soft);font-size:.9rem"></span></span></div>
+  </div>
+</section>
+
+<!-- ===== COMMUNITY ===== -->
+<section class="sec community" id="community">
+  <div class="wrap comm-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#fff">In the Neighborhood</span>
+      <h2 id="commTitle"></h2>
+      <p style="color:rgba(255,255,255,.9);margin-top:.6rem;max-width:50ch" id="commBody"></p>
+      <div class="comm-points" id="commPoints"></div>
+    </div>
+    <div class="comm-img reveal" id="commImg" style="transition-delay:.1s"></div>
+  </div>
+</section>
+
+<!-- ===== LOYALTY / EMAIL SIGNUP ===== -->
+<section class="sec" id="loyalty">
+  <div class="wrap">
+    <div class="loyalty reveal">
+      <span class="eyebrow center" style="justify-content:center" id="loyaltyTag"></span>
+      <h2 id="loyaltyTitle"></h2>
+      <p class="lead center" id="loyaltyBody"></p>
+      <form id="loyaltyForm">
+        <input type="email" placeholder="your@email.com" aria-label="Email address" required />
+        <button type="submit" class="btn btn-primary">Join &amp; Save</button>
+      </form>
+      <p class="ok" id="loyaltyOk">🌿 You&rsquo;re in! Check your inbox for a little welcome gift.</p>
+      <div class="perks" id="loyaltyPerks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GIFT CARD CTA ===== -->
+<section class="sec" style="padding-top:0" id="giftcards">
+  <div class="wrap">
+    <div class="gift-cta reveal">
+      <div>
+        <span class="eyebrow" style="color:#ffe1cc">Always the Right Size</span>
+        <h2 id="giftTitle"></h2>
+        <p id="giftBody"></p>
+      </div>
+      <a href="#contact" class="btn btn-light" style="font-size:1.05rem;padding:1.1rem 2rem">Get a Gift Card →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VISIT / HOURS / LOCATION ===== -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Come Say Hi</span>
+      <h2>Visit us</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="hours-card reveal">
+        <h3 style="font-size:1.4rem;margin-bottom:1rem">Store Hours</h3>
+        <div id="hoursList"></div>
+        <div class="info-block" id="infoBlock"></div>
+      </div>
+      <!-- MAP PLACEHOLDER: replace with a Google Maps <iframe> embed -->
+      <div class="map reveal" id="mapBlock">
+        <span class="pin">📍</span>
+        <b style="font-family:'DM Serif Display';font-size:1.3rem" id="mapName"></b>
+        <b id="mapAddr"></b>
+        <small>Replace this block with a Google Maps embed — see customization notes. <span id="mapParking"></span></small>
+        <a href="#" class="btn btn-primary" id="directionsBtn" style="margin-top:.6rem">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT FORM ===== -->
+<section class="sec" id="contact" style="background:linear-gradient(180deg,var(--bg),#f1e7d8)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Questions, Custom Orders &amp; Events</span>
+      <h2>Get in touch</h2>
+      <p class="lead">Looking for something special, planning an event, or after a custom order? We&rsquo;d love to help.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-aside">
+        <span class="eyebrow" style="color:var(--gold)">We&rsquo;re Listening</span>
+        <h2>Let&rsquo;s talk</h2>
+        <p style="color:#ece4d8;margin-top:.6rem">We answer every message personally — usually within a day.</p>
+        <ul id="contactPerks"></ul>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="cname">Name</label><input id="cname" name="name" type="text" required autocomplete="name" placeholder="Your name" /></div>
+          <div class="field"><label for="cphone">Phone <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><input id="cphone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 000-0000" /></div>
+        </div>
+        <div class="field"><label for="cemail">Email</label><input id="cemail" name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></div>
+        <div class="field"><label for="ctopic">What can we help with?</label>
+          <select id="ctopic" name="topic">
+            <option>General question</option>
+            <option>Custom order</option>
+            <option>Event or private shopping</option>
+            <option>Gift wrapping / gift cards</option>
+            <option>Wholesale / stocking my goods</option>
+          </select>
+        </div>
+        <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="3" required placeholder="Tell us what you&rsquo;re looking for…"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Send Message</button>
+        <p class="form-note">We reply personally — no bots, no spam.</p>
+        <div class="form-ok" id="contactOk">💌 Thank you! Your message is on its way — we&rsquo;ll be in touch very soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" id="footBrand"></div>
+        <p style="font-size:.93rem;max-width:32ch" id="footTag"></p>
+        <div class="socials" id="footSocials"></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#new">New Arrivals</a></li>
+          <li><a href="#giftcards">Gift Cards</a></li>
+          <li><a href="#about">Our Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul id="footContact"></ul>
+      </div>
+      <div>
+        <h4>Join the list</h4>
+        <p style="font-size:.93rem">New arrivals, little sales &amp; neighborhood news.</p>
+        <form class="news" id="newsForm">
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter" required />
+          <button type="submit">Join</button>
+        </form>
+        <p id="newsOk" style="display:none;color:var(--gold);margin-top:.6rem;font-size:.88rem">Welcome to the Willow list! 🌿</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="footCopy"></span>
+      <span>Locally owned &amp; proudly part of the neighborhood. · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY MOBILE CTA ===== -->
+<div class="sticky-cta">
+  <a href="#visit" class="btn btn-ghost" style="border-color:var(--primary);color:var(--primary)">Visit Us</a>
+  <a href="#shop" class="btn btn-primary">Shop Now</a>
+</div>
+
+<!-- ===================================================================
+     ⭐ THE ONLY FILE-SECTION YOU NEED TO EDIT ⭐
+     Everything on the page is generated from this SHOP object.
+     Change the name, colors, photos, products, hours & contact here,
+     and the whole site updates. No other code changes needed.
+     =================================================================== -->
+<script>
+const SHOP = {
+  /* ---------- IDENTITY ---------- */
+  name:    "Willow & Co.",
+  tagline: "Curated goods, handmade gifts, and seasonal finds — gathered with care for the people you love.",
+  eyebrow: "Curated Goods · Gifts · Home · Est. 2016",
+  copyright: "© 2026 Willow & Co. All rights reserved.",
+
+  /* ---------- COLORS (recolor the entire site here) ---------- */
+  colors: {
+    bg:"#f8f3ec", primary:"#7a5c54", primaryD:"#5e453f",
+    accent:"#c0844f", accentD:"#a66c39", sage:"#8a9a7b", gold:"#c2a15a"
+  },
+
+  /* ---------- IMAGES ----------
+     Paste any photo URL, or leave "" to show a warm gradient block. */
+  images: {
+    hero:    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80",
+    about1:  "https://images.unsplash.com/photo-1567016376408-0226e4d0c1ea?w=900&q=80",
+    about2:  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&q=80",
+    owner:   "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80",
+    seasonal:"https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=900&q=80",
+    community:"https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=900&q=80"
+  },
+
+  /* ---------- ANNOUNCEMENT BAR ---------- */
+  announcement: "🍂 <b>Autumn Collection is here</b> — new arrivals every week · Free gift wrapping all month",
+
+  /* ---------- HERO QUICK-FACTS ---------- */
+  hero: { blurb1:"New arrivals every week", blurb2:"Free gift wrapping, always" },
+
+  /* ---------- TRUST SIGNALS ---------- */
+  trust: [
+    { ic:"🏡", big:"Locally Owned", small:"Rooted on Birch Street since 2016" },
+    { ic:"🎁", big:"Free Gift Wrapping", small:"Beautifully wrapped, every time" },
+    { ic:"↩️", big:"Easy Returns", small:"30 days, no fuss" },
+    { ic:"⭐", big:"4.9 / 5", small:"From 400+ happy locals" }
+  ],
+
+  /* ---------- ABOUT / STORY ---------- */
+  about: {
+    title: "A little shop with a big heart on Birch Street",
+    body:  "Willow & Co. started as a market stall, a folding table, and a love of beautiful, useful things. Ten years on, we're a corner shop the whole neighborhood calls their own — the place you pop into for a birthday gift and leave having chatted for twenty minutes. Every item on our shelves is chosen by hand, with a soft spot for local makers and pieces that are built to last. We believe shopping small should feel personal, unhurried, and just a little bit joyful.",
+    sign:  "— Hannah, Founder & Curator",
+    stats: [
+      { num:"10", label:"Years on Birch Street" },
+      { num:"60+", label:"Local makers stocked" },
+      { num:"4.9★", label:"From 400+ reviews" }
+    ]
+  },
+
+  /* ---------- CATEGORIES (icon = any emoji) ---------- */
+  categories: [
+    { ic:"🏺", name:"Home & Living", sub:"Ceramics, candles, textiles" },
+    { ic:"🎁", name:"Gifts", sub:"Thoughtful, ready to wrap" },
+    { ic:"🧴", name:"Bath & Body", sub:"Small-batch & natural" },
+    { ic:"📒", name:"Paper & Stationery", sub:"Cards, journals, prints" },
+    { ic:"🍯", name:"Local Pantry", sub:"Honey, jams, treats" },
+    { ic:"🌿", name:"Plants & Garden", sub:"Greenery & vessels" },
+    { ic:"🧶", name:"Handmade", sub:"Made by our makers" },
+    { ic:"✨", name:"New & Seasonal", sub:"Fresh every week" }
+  ],
+
+  /* ---------- PRODUCTS ----------
+     One reusable card. badges options:
+     new · popular · handmade · local · limited · gift */
+  featured: [
+    { name:"Hand-Poured Soy Candle", price:"$28", desc:"Fig & cedarwood, 50-hour burn, made in small batches.", img:"https://images.unsplash.com/photo-1602874801006-e26c4c5b5e8a?w=600&q=80", badges:["handmade","popular"] },
+    { name:"Stoneware Mug Set", price:"$42", desc:"Set of two, glazed by a local potter. No two alike.", img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&q=80", badges:["local","gift"] },
+    { name:"Linen Tea Towel", price:"$18", desc:"Stonewashed European linen in three warm tones.", img:"https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=80", badges:["new"] },
+    { name:"Wildflower Honey", price:"$14", desc:"Raw & local, from hives 12 miles away.", img:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80", badges:["local","popular"] }
+  ],
+  bestSellers: [
+    { name:"Botanical Print Set", price:"$36", desc:"Three archival prints, ready to frame.", img:"https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=600&q=80", badges:["popular"] },
+    { name:"Lavender Bath Soak", price:"$22", desc:"Epsom salts & dried lavender. Pure calm.", img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80", badges:["handmade","popular"] },
+    { name:"Leather Journal", price:"$32", desc:"Refillable, full-grain leather, ages beautifully.", img:"https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600&q=80", badges:["gift","popular"] },
+    { name:"Woven Market Basket", price:"$48", desc:"Hand-woven seagrass, perfect for everything.", img:"https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=600&q=80", badges:["local","popular"] }
+  ],
+  newArrivals: [
+    { name:"Ceramic Bud Vase", price:"$26", desc:"Matte speckled glaze, just landed.", img:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600&q=80", badges:["new","limited"] },
+    { name:"Beeswax Wrap Trio", price:"$24", desc:"Reusable, plastic-free kitchen staple.", img:"https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80", badges:["new"] },
+    { name:"Wool Throw Blanket", price:"$78", desc:"Lambswool, woven in a small family mill.", img:"https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?w=600&q=80", badges:["new","limited"] },
+    { name:"Pressed Flower Card", price:"$8", desc:"Real pressed blooms, blank inside.", img:"https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=600&q=80", badges:["new","handmade"] }
+  ],
+
+  /* ---------- SEASONAL COLLECTION ---------- */
+  seasonal: {
+    tag:  "Limited-Time Collection",
+    title:"The Autumn Table",
+    desc: "Warm-toned ceramics, beeswax candles, and harvest pantry treats — gathered for slow mornings and long dinners. Here through November, or until it's gone."
+  },
+
+  /* ---------- OWNER / MAKER SPOTLIGHT ---------- */
+  owner: {
+    name:  "Hannah Reyes, Founder",
+    quote: "“I want this to feel like rummaging through a friend's beautiful house — and leaving with the perfect thing.”",
+    bio:   "Hannah opened Willow & Co. after years of championing local makers at weekend markets. She still personally meets with every maker she stocks, wraps the gifts herself most days, and knows half the town by name. For her, retail is really just hospitality with a price tag."
+  },
+
+  /* ---------- REVIEWS ---------- */
+  reviewsRating: "4.9",
+  reviewsCount:  "438 Google reviews",
+  reviews: [
+    { stars:5, text:"My go-to for every gift. They wrap it so beautifully I almost don't want to give it away. Hannah always remembers what I bought last time.", name:"Dana K.", meta:"Local Guide · 2 weeks ago" },
+    { stars:5, text:"Found the most gorgeous handmade mug here and ended up chatting with the owner for half an hour. This is what shopping local should feel like.", name:"Marcus L.", meta:"1 month ago" },
+    { stars:5, text:"Everything is so thoughtfully chosen. I've never left empty-handed, and I've never been disappointed. A neighborhood treasure.", name:"Priya S.", meta:"3 weeks ago" }
+  ],
+
+  /* ---------- COMMUNITY ---------- */
+  community: {
+    title: "More than a shop — part of the neighborhood",
+    body:  "We're built on the people around us. From the makers on our shelves to the families who pop in on Saturdays, Willow & Co. is woven into the fabric of Birch Street — and we wouldn't have it any other way.",
+    points: [
+      { ic:"🤝", title:"60+ local makers", sub:"We champion the talent right next door" },
+      { ic:"☕", title:"Saturday open house", sub:"Coffee, samples & a friendly hello, every weekend" },
+      { ic:"💛", title:"We give back", sub:"5% of every season supports local causes" }
+    ]
+  },
+
+  /* ---------- LOYALTY / EMAIL SIGNUP ---------- */
+  loyalty: {
+    tag:  "The Willow List",
+    title:"Join the list, get 10% off your first visit",
+    body: "Be first to see new arrivals, get little members-only sales, and a warm welcome whenever you pop in.",
+    perks: ["🎉 10% off your first purchase","✨ Early access to new arrivals","🎁 A birthday treat, on us"]
+  },
+
+  /* ---------- GIFT CARD CTA ---------- */
+  giftcard: {
+    title:"Stuck for a gift? Give them the whole shop.",
+    body: "Willow & Co. gift cards never expire and can be used in-store on anything. The easiest thoughtful gift there is."
+  },
+
+  /* ---------- HOURS (set 'closed:true' for closed days) ---------- */
+  hours: [
+    { day:"Monday",    time:"Closed", closed:true },
+    { day:"Tuesday",   time:"10:00 AM – 6:00 PM" },
+    { day:"Wednesday", time:"10:00 AM – 6:00 PM" },
+    { day:"Thursday",  time:"10:00 AM – 6:00 PM" },
+    { day:"Friday",    time:"10:00 AM – 6:00 PM" },
+    { day:"Saturday",  time:"10:00 AM – 5:00 PM" },
+    { day:"Sunday",    time:"11:00 AM – 4:00 PM" }
+  ],
+
+  /* ---------- CONTACT / LOCATION ---------- */
+  contact: {
+    address: "58 Birch Street, Hartwell, VT 05301",
+    phone:   "(555) 704-2210",
+    email:   "hello@willowandco.com",
+    parking: "Free 2-hour parking on Birch St + a lot one block north.",
+    mapsLink:"https://www.google.com/maps/search/?api=1&query=58+Birch+Street+Hartwell+VT"
+  },
+
+  /* ---------- CONTACT ASIDE PERKS ---------- */
+  contactPerks: [
+    "Custom orders & personal gift picking",
+    "Event & private shopping nights welcome",
+    "We stock local makers — say hello",
+    "Replies within one business day"
+  ],
+
+  /* ---------- SOCIAL LINKS (label's first letter shows) ---------- */
+  socials: [
+    { label:"Instagram", url:"#" },
+    { label:"Facebook",  url:"#" },
+    { label:"Pinterest", url:"#" }
+  ],
+
+  /* ---------- FAQ ---------- */
+  faq: [
+    { q:"Do you offer gift wrapping?", a:"Always — and it's free. Just let us know it's a gift and we'll make it beautiful, in-store or for any purchase." },
+    { q:"What's your return policy?", a:"Easy returns within 30 days with your receipt. Unused items get a full refund; we're happy to do exchanges or store credit too." },
+    { q:"Can I place a custom or special order?", a:"Yes! Many of our makers take custom requests. Use the contact form with what you're after and we'll get back to you within a day." },
+    { q:"Do you ship, or is it in-store only?", a:"We're a neighborhood shop at heart, but we're happy to arrange local delivery or shipping for gifts — just reach out." },
+    { q:"Is there parking nearby?", a:"Yes — free 2-hour parking right on Birch Street, plus a public lot one block north." }
+  ]
+};
+
+/* ===================================================================
+   RENDER ENGINE — you usually won't need to touch anything below here.
+   =================================================================== */
+(function(){
+  const S = SHOP;
+  const $ = s => document.querySelector(s);
+
+  /* apply theme colors */
+  const c = S.colors, root = document.documentElement.style;
+  root.setProperty('--bg', c.bg);
+  root.setProperty('--primary', c.primary);
+  root.setProperty('--primary-d', c.primaryD);
+  root.setProperty('--accent', c.accent);
+  root.setProperty('--accent-d', c.accentD);
+  root.setProperty('--sage', c.sage);
+  root.setProperty('--gold', c.gold);
+
+  /* photo OR warm gradient fallback (never looks broken) */
+  const FALLBACKS = [
+    'linear-gradient(135deg,#e7d3b8,#c8a06a)',
+    'linear-gradient(135deg,#dcc3b6,#a9745f)',
+    'linear-gradient(135deg,#d3d9c5,#8a9a7b)',
+    'linear-gradient(135deg,#e9d3bb,#bb7c4a)'
+  ];
+  let fbi = 0;
+  function bg(url){
+    if(url && url.trim()) return `background-image:linear-gradient(0deg,rgba(0,0,0,.04),rgba(0,0,0,.04)),url('${url}');background-size:cover;background-position:center`;
+    return `background-image:${FALLBACKS[(fbi++) % FALLBACKS.length]};background-size:cover`;
+  }
+  const badgeLabel = { new:"New", popular:"Popular", handmade:"Handmade", local:"Local Favorite", limited:"Limited Edition", gift:"Gift Pick" };
+  function badges(arr){
+    if(!arr || !arr.length) return '';
+    return `<div class="badges">${arr.map(b=>`<span class="badge badge-${b}">${badgeLabel[b]||b}</span>`).join('')}</div>`;
+  }
+  /* reusable product card */
+  function productCard(p){
+    return `<article class="prod">
+      <div class="prod-img" style="${bg(p.img)}">
+        ${p.badges&&p.badges[0]?`<span class="badge badge-${p.badges[0]} badge-float">${badgeLabel[p.badges[0]]}</span>`:''}
+      </div>
+      <div class="prod-body">
+        <h3>${p.name}</h3>
+        <span class="price">${p.price}</span>
+        <p>${p.desc}</p>
+        ${badges(p.badges)}
+        <a href="#contact" class="btn-mini">Ask about this →</a>
+      </div>
+    </article>`;
+  }
+
+  /* identity */
+  document.title = `${S.name} · ${S.eyebrow.split('·')[0].trim()}`;
+  $('#brandNav').innerHTML = S.name.replace('&','<span class="dot">&amp;</span>');
+  $('#footBrand').textContent = S.name;
+  $('#footTag').textContent = S.tagline;
+  $('#footCopy').textContent = S.copyright;
+  $('#announce').innerHTML = S.announcement;
+
+  /* hero */
+  $('#heroEyebrow').textContent = S.eyebrow;
+  $('#heroTitle').textContent = S.name;
+  $('#heroTagline').textContent = S.tagline;
+  $('#heroRating').textContent = S.reviewsRating;
+  $('#heroReviews').textContent = S.reviewsCount;
+  $('#heroBlurb1').textContent = S.hero.blurb1;
+  $('#heroBlurb2').textContent = S.hero.blurb2;
+  if(S.images.hero){
+    $('.hero').style.backgroundImage =
+      `linear-gradient(180deg,rgba(40,32,26,.12) 0%,rgba(40,32,26,.32) 45%,rgba(35,28,22,.8) 100%),url('${S.images.hero}')`;
+  }
+
+  /* trust */
+  $('#trustBar').innerHTML = S.trust.map(t=>
+    `<div class="trust-item"><span class="ic">${t.ic}</span><span><b>${t.big}</b><small>${t.small}</small></span></div>`).join('');
+
+  /* about */
+  $('#aboutTitle').textContent = S.about.title;
+  $('#aboutBody').textContent = S.about.body;
+  $('#aboutSign').textContent = S.about.sign;
+  $('#aboutStats').innerHTML = S.about.stats.map(s=>`<div class="stat"><b>${s.num}</b><small>${s.label}</small></div>`).join('');
+  $('#aboutPhoto1').style.cssText = bg(S.images.about1);
+  $('#aboutPhoto2').style.cssText = bg(S.images.about2);
+
+  /* categories */
+  $('#catGrid').innerHTML = S.categories.map(cat=>
+    `<a href="#featured" class="cat"><span class="ic">${cat.ic}</span><h3>${cat.name}</h3><small>${cat.sub}</small></a>`).join('');
+
+  /* product sections (reuse one card renderer) */
+  $('#featuredGrid').innerHTML = S.featured.map(productCard).join('');
+  $('#bestGrid').innerHTML    = S.bestSellers.map(productCard).join('');
+  $('#newGrid').innerHTML     = S.newArrivals.map(productCard).join('');
+
+  /* seasonal */
+  $('#seasonalImg').style.cssText = bg(S.images.seasonal);
+  $('#seasonalTag').textContent = S.seasonal.tag;
+  $('#seasonalTitle').textContent = S.seasonal.title;
+  $('#seasonalDesc').textContent = S.seasonal.desc;
+
+  /* owner */
+  $('#ownerImg').style.cssText = bg(S.images.owner);
+  $('#ownerName').textContent = S.owner.name;
+  $('#ownerQuote').textContent = S.owner.quote;
+  $('#ownerBio').textContent = S.owner.bio;
+
+  /* reviews */
+  $('#reviewGrid').innerHTML = S.reviews.map(rv=>`
+    <article class="review">
+      <div class="stars" aria-label="${rv.stars} out of 5 stars">${'★'.repeat(rv.stars)}</div>
+      <p>“${rv.text}”</p>
+      <div class="who"><span class="av">${rv.name[0]}</span><span><b>${rv.name}</b><small>${rv.meta}</small></span></div>
+    </article>`).join('');
+  $('#googleRating').textContent = S.reviewsRating;
+  $('#googleCount').textContent = S.reviewsCount;
+
+  /* community */
+  $('#commTitle').textContent = S.community.title;
+  $('#commBody').textContent = S.community.body;
+  $('#commPoints').innerHTML = S.community.points.map(p=>
+    `<div class="p"><span class="ic">${p.ic}</span><span><b>${p.title}</b><small>${p.sub}</small></span></div>`).join('');
+  $('#commImg').style.cssText = bg(S.images.community);
+
+  /* loyalty */
+  $('#loyaltyTag').textContent = S.loyalty.tag;
+  $('#loyaltyTitle').textContent = S.loyalty.title;
+  $('#loyaltyBody').textContent = S.loyalty.body;
+  $('#loyaltyPerks').innerHTML = S.loyalty.perks.map(p=>`<span>${p}</span>`).join('');
+
+  /* gift card */
+  $('#giftTitle').textContent = S.giftcard.title;
+  $('#giftBody').textContent = S.giftcard.body;
+
+  /* hours (highlight today) */
+  const todayIdx = (new Date().getDay()+6)%7;
+  $('#hoursList').innerHTML = S.hours.map((h,i)=>`
+    <div class="hours-row ${i===todayIdx?'today':''}">
+      <span>${h.day}${i===todayIdx?' · Today':''}</span>
+      <span>${h.closed?h.time:`${h.time} ${i===todayIdx?'<span class="open">OPEN</span>':''}`}</span>
+    </div>`).join('');
+
+  /* contact info */
+  const ct = S.contact;
+  $('#infoBlock').innerHTML = `
+    <a href="${ct.mapsLink}" target="_blank" rel="noopener"><span class="ic">📍</span>${ct.address}</a>
+    <a href="tel:${ct.phone.replace(/[^0-9+]/g,'')}"><span class="ic">📞</span>${ct.phone}</a>
+    <a href="mailto:${ct.email}"><span class="ic">✉️</span>${ct.email}</a>
+    <div style="display:flex;gap:.7rem"><span class="ic">🅿️</span><span style="color:var(--ink-soft);font-size:.9rem">${ct.parking}</span></div>`;
+  $('#mapName').textContent = S.name;
+  $('#mapAddr').textContent = ct.address;
+  $('#mapParking').textContent = ct.parking;
+  $('#directionsBtn').href = ct.mapsLink;
+  $('#directionsBtn').target = '_blank';
+
+  /* contact aside perks */
+  $('#contactPerks').innerHTML = S.contactPerks.map(p=>`<li><b>✓</b> ${p}</li>`).join('');
+
+  /* footer contact + socials */
+  $('#footContact').innerHTML = `
+    <li><a href="${ct.mapsLink}" target="_blank" rel="noopener">${ct.address}</a></li>
+    <li><a href="tel:${ct.phone.replace(/[^0-9+]/g,'')}">${ct.phone}</a></li>
+    <li><a href="mailto:${ct.email}">${ct.email}</a></li>`;
+  $('#footSocials').innerHTML = S.socials.map(s=>
+    `<a href="${s.url}" aria-label="${s.label}" title="${s.label}">${s.label[0]}</a>`).join('');
+
+  /* FAQ accordion */
+  $('#faqList').innerHTML = S.faq.map(f=>`
+    <div class="faq">
+      <button aria-expanded="false">${f.q}<span class="plus">+</span></button>
+      <div class="ans"><p>${f.a}</p></div>
+    </div>`).join('');
+  $('#faqList').addEventListener('click', e=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    const item = btn.parentElement, ans = item.querySelector('.ans');
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    ans.style.maxHeight = open ? ans.scrollHeight+'px' : 0;
+  });
+
+  /* forms (demo — wire to your email/provider via the handlers below) */
+  $('#contactForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    if(!e.target.checkValidity()){ e.target.reportValidity(); return; }
+    e.target.querySelectorAll('.field, button[type=submit], .form-note').forEach(el=>el.style.display='none');
+    $('#contactOk').style.display='block';
+    $('#contactOk').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('#loyaltyForm').addEventListener('submit', e=>{ e.preventDefault(); e.target.reset(); $('#loyaltyOk').style.display='block'; });
+  $('#newsForm').addEventListener('submit', e=>{ e.preventDefault(); e.target.reset(); $('#newsOk').style.display='block'; });
+
+  /* sticky header */
+  const nav = $('#nav');
+  const onScroll = ()=> nav.classList.toggle('scrolled', window.scrollY>40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* mobile drawer */
+  const drawer = $('#drawer'), burger = $('#burger');
+  const toggleDrawer = open=>{
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', ()=>toggleDrawer(true));
+  $('#drawerClose').addEventListener('click', ()=>toggleDrawer(false));
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>toggleDrawer(false)));
+
+  /* scroll-reveal */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
